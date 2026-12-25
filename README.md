@@ -8,11 +8,23 @@ Orbit brings installed Windows PC games from multiple storefronts into one libra
 
 ## See Orbit in action
 
-![Orbit animated console interface demonstration](Orbit_Demo.gif)
+![Orbit 4.3 animated console interface demonstration](Orbit_Demo_4.3.gif)
 
-*Actual interface preview with a sample game library and simulated controller/Windows bridge. Game covers are the respective publishers' artwork; they are retrieved from the Steam catalog at runtime and are not bundled in the app.*
+*Actual 4.3 interface preview with a sample game library, example PC and captures, and simulated controller/Windows bridge. The example gameplay image is from the publisher’s Steam store listing. Game covers are the respective publishers' artwork; they are retrieved from the Steam catalog at runtime and are not bundled in the app.*
 
-![Orbit TV mode screenshot](Orbit_4.1_TV_Preview.png)
+![Orbit 4.3 TV mode screenshot](Orbit_4.3_TV_Preview.png)
+
+![Orbit 4.3 media gallery preview](Orbit_4.3_Gallery_Preview.png)
+
+[View the first-release demo](Orbit_Demo.gif)
+
+## What's new in v1.1 (application build 4.3)
+
+- **EXE cover discovery:** automatic title suggestions from file version metadata, cleaned executable names and nearby game-folder names; matches the public Steam catalog without executing the file. Also recognizes local cover.png / cover.jpg. Retry missing standalone covers or supply a Steam catalog title/app link. No guessed matches on ambiguity.
+- **Media Gallery:** browse in-game Steam screenshots and Windows Game Bar captures; add exported recordings, filter by game or media type, preview images and open videos. **Share file** copies the original media file to the clipboard for pasting into your preferred app; nothing is uploaded. Orbit does not itself record gameplay.
+- **Updates:** checks the official GitHub release on startup or by pressing Updates. If the released Windows asset has a newer build, Download update opens the verified official download URL. Close Orbit and extract the ZIP manually; no automatic execution or installation.
+- **Active playtime:** tracks recognized game foreground time while Orbit runs, with manual executable association if needed. No import of historical storefront hours.
+- **PC Check:** compare detected CPU, RAM, GPU/VRAM, Windows, DirectX and free space with published minimum and recommended requirements. Confirmed / below / review, not an FPS estimate. Different CPU/GPU models remain review because Orbit has no benchmark database.
 
 ## Features
 
@@ -28,12 +40,12 @@ Orbit brings installed Windows PC games from multiple storefronts into one libra
 
 ## Download and start
 
-1. Download `Orbit_4.1_Windows_x64.zip` from the [latest release](../../releases/latest).
+1. Download `Orbit_4.3_Windows_x64.zip` from the [latest release](../../releases/latest).
 2. Extract **all** files into a folder, then launch `Orbit.exe`. Keep `SDL2.dll` and `WebView2Loader.dll` next to it.
 3. Choose **Import games**, select detected games, or add an executable/shortcut manually.
 4. Connect your controller via USB or Bluetooth, then select **TV Mode**, press F11, or press Options/Start.
 
-Requires Windows 10/11 x64 and the [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/). This initial public beta is unsigned; download only from this repository.
+Requires Windows 10/11 x64 and the [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/). This public beta is unsigned; download only from this repository.
 
 ### Controller shortcuts
 
@@ -52,13 +64,13 @@ Requires Windows 10/11 x64 and the [Microsoft Edge WebView2 Runtime](https://dev
 
 Orbit scans installed local games, not complete cloud-owned game libraries. Some storefronts and custom install locations require manual shortcuts; the original game client may still launch and require its own sign-in. Orbit doesn't remap a game's input. Controller support information reflects the Steam catalog listing; a game edition may differ, and partial support can require a keyboard or mouse. Unknown/not listed is not a verdict that a controller cannot work.
 
-Game titles or Steam IDs are sent to Steam only for enabled cover/information lookups; these can be turned off separately in Settings. Covers and metadata cache locally. Settings and library are stored under `%LOCALAPPDATA%\OrbitGames\library.json`.
+Game titles, Steam IDs and locally inferred title candidates (not complete file paths) are sent to Steam only for enabled cover/information lookups; these can be turned off separately in Settings. Covers and metadata cache locally. Settings and library are stored under `%LOCALAPPDATA%\OrbitGames\library.json`. Playtime and imported-media lists are saved separately in the same folder. Hardware and playtime remain local. The update checker sends no game or hardware data to GitHub.
 
 Save your work before using the power controls. Shutdown and hibernation require confirmation; Orbit does not force apps to close.
 
 ## Feedback and bug reports
 
-This is the **first public release (v1.0, application build 4.1)**. The Windows x64 binary was cross-compiled; the actual interface was tested in Chromium with a simulated native bridge. Real Windows WebView2, controller hardware, game launching and power transitions still need on-device verification.
+This is **public release v1.1 (application build 4.3)**. The Windows x64 binary was cross-compiled; the actual interface was tested in Chromium with a simulated native bridge. Real Windows WebView2, controller hardware, game launching, capture discovery, clipboard behavior, update download, playtime tracking and power transitions still need on-device verification.
 
 Please [open an issue](../../issues/new) if something doesn't work. Include Windows version, Orbit version, controller model and connection type, storefront, steps to reproduce, and any error/screenshot. Please remove private paths and account information from reports.
 
@@ -74,4 +86,4 @@ Thank you for supporting the project! Contributions are completely optional and 
 
 ## Source and notices
 
-The Windows package includes the source and build instructions. A separate [source archive](Orbit_4.1_Source.zip) is provided for inspection/building. Third-party notices and licenses are included; no separate project-wide open-source license is declared. Orbit is not affiliated with or endorsed by Valve, Sony, Microsoft, or other storefronts.
+The Windows package includes the source and build instructions. A separate [source archive](Orbit_4.3_Source.zip) is provided for inspection/building. Third-party notices and licenses are included; no separate project-wide open-source license is declared. Orbit is not affiliated with or endorsed by Valve, Sony, Microsoft, or other storefronts.
