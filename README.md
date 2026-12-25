@@ -62,6 +62,16 @@ This is the **first public release (v1.0, application build 4.1)**. The Windows 
 
 Please [open an issue](../../issues/new) if something doesn't work. Include Windows version, Orbit version, controller model and connection type, storefront, steps to reproduce, and any error/screenshot. Please remove private paths and account information from reports.
 
+## Support the project
+
+Orbit is free to download and use. If you enjoy the launcher and would like to support future development, you can optionally contribute any amount via Revolut.
+
+**[Support Orbit via Revolut](https://revolut.me/teodorbqm8)** · Revtag: `@teodorbqm8`
+
+[<img src="revolut-qr.png" alt="Scan to support Orbit via Revolut" width="220">](https://revolut.me/teodorbqm8)
+
+Thank you for supporting the project! Contributions are completely optional and do not unlock features.
+
 ## Source and notices
 
 The Windows package includes the source and build instructions. A separate [source archive](Orbit_4.1_Source.zip) is provided for inspection/building. Third-party notices and licenses are included; no separate project-wide open-source license is declared. Orbit is not affiliated with or endorsed by Valve, Sony, Microsoft, or other storefronts.
