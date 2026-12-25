@@ -8,15 +8,25 @@ Orbit brings installed Windows PC games from multiple storefronts into one libra
 
 ## See Orbit in action
 
-![Orbit 4.3 animated console interface demonstration](Orbit_Demo_4.3.gif)
+![Orbit 4.7 animated console interface demonstration](Orbit_Demo_4.7.gif)
 
-*Actual 4.3 interface preview with a sample game library, example PC and captures, and simulated controller/Windows bridge. The example gameplay image is from the publisher’s Steam store listing. Game covers are the respective publishers' artwork; they are retrieved from the Steam catalog at runtime and are not bundled in the app.*
+*Live preview of the actual 4.7 interface, using an intentionally fictional sample library and original demo artwork. Controller, battery, ratings and download data in the preview are simulated. The demonstration shows smooth artwork transitions, expandable Categories, PlayStation/Xbox hints, the new battery indicator, changing download progress, and returning to the main library.*
 
-![Orbit 4.3 TV mode screenshot](Orbit_4.3_TV_Preview.png)
+![Orbit 4.7 TV mode and controller battery](Orbit_4.7_TV_Preview.png)
 
-![Orbit 4.3 media gallery preview](Orbit_4.3_Gallery_Preview.png)
+![Orbit 4.7 Updates & Downloads monitor](Orbit_4.7_Downloads_Preview.png)
 
-[View the first-release demo](Orbit_Demo.gif)
+[Media Gallery (v1.1 preview)](Orbit_4.3_Gallery_Preview.png) · [Previous demo](Orbit_Demo_4.3.gif)
+
+## What's new in v1.2 (application build 4.7)
+
+- **Compact console UI:** the former right-hand controls are eight icon buttons across the top. One expandable **Categories** button on the left contains automatic genres and personal categories, freeing space for the library.
+- **Smooth game selection:** the large hero and library grid remain stable during mouse hover, controller focus and rapid selection. Cover art crossfades smoothly; the dynamic theme samples dominant colors from artwork. Fixed themes and reduced-motion preferences are respected.
+- **Adaptive controller hints:** the TV shortcut bar shows PlayStation, Xbox, or generic button labels according to the active SDL-mapped controller; keyboard hints appear without a controller. Multiple attached gamepads switch layout on new input while the active pad is idle. Input inside games is unchanged.
+- **Controller battery (SDL3):** the left status panel shows driver-reported battery percentage estimate and power/charging state when available. Not reported is shown instead of a fabricated percentage. Optional enhanced Bluetooth reports for one compatible PlayStation controller require explicit confirmation because they may affect older DirectInput games until the controller is power-cycled.
+- **Game ratings:** Steam positive-review percentage and review count, and Metacritic critic score when available. Rate your own games from 1 to 5 stars in Game info, saved locally. Separate rating sort options distinguish the sources.
+- **Updates & Downloads:** read local Steam manifests for update flags and download, staging/installing, verification, paused, scheduled and pending states. Show separate byte counts and progress bars only when Steam reports reliable totals. **Update in Steam** opens the selected game in the official client for Update / Resume; **Open Steam Downloads** opens its queue. Steam controls the update; Orbit monitors local status automatically. Other stores remain unknown/check store when reliable data is unavailable. “No update flagged” is not proof of the latest online version.
+- **Back to library:** explicit return button and All games filter reset, including when a filtered download queue becomes empty. Controller Circle/B and Escape return to the library without accidentally exiting TV mode.
 
 ## What's new in v1.1 (application build 4.3)
 
@@ -29,7 +39,7 @@ Orbit brings installed Windows PC games from multiple storefronts into one libra
 ## Features
 
 - **One installed-game library:** scan local Steam, Epic Games, Ubisoft Connect, EA app, GOG, Battle.net, Xbox / Microsoft Store, Rockstar and itch.io installations or shortcuts. Add missing titles manually.
-- **Console-style TV Mode:** full-screen layout, large illustrated menus, cinematic artwork, a focused-game hero and visible controller focus.
+- **Console-style TV Mode:** full-screen layout, compact icon toolbar, cinematic artwork, a focused-game hero and visible controller focus.
 - **Controller-ready navigation:** D-pad or left stick, Cross/A, Circle/B, favorites, category cycling, on-screen search, game details, and TV Mode toggle.
 - **Automatic genre organization:** browse genre sections and multiple genre filters, alongside favorites, recently played titles and personal categories.
 - **Game information:** catalog description, release date, developer, publisher, genre, Metacritic score when provided, and local launch history.
@@ -40,8 +50,8 @@ Orbit brings installed Windows PC games from multiple storefronts into one libra
 
 ## Download and start
 
-1. Download `Orbit_4.3_Windows_x64.zip` from the [latest release](../../releases/latest).
-2. Extract **all** files into a folder, then launch `Orbit.exe`. Keep `SDL2.dll` and `WebView2Loader.dll` next to it.
+1. Download `Orbit_4.7_Windows_x64.zip` from the [latest release](../../releases/latest).
+2. Extract **all** files into a folder, then launch `Orbit.exe`. Keep `SDL3.dll` and `WebView2Loader.dll` next to it.
 3. Choose **Import games**, select detected games, or add an executable/shortcut manually.
 4. Connect your controller via USB or Bluetooth, then select **TV Mode**, press F11, or press Options/Start.
 
@@ -57,20 +67,20 @@ Requires Windows 10/11 x64 and the [Microsoft Edge WebView2 Runtime](https://dev
 | Square / X | Favorite |
 | Triangle / Y | Search with on-screen keyboard |
 | L1 / R1 (LB / RB) | Previous / next category |
-| Create / Select | Game information |
-| Options / Start | Toggle TV Mode |
+| Create / Share / View | Game information |
+| Options / Menu / Start | Toggle TV Mode |
 
 ## Important notes
 
 Orbit scans installed local games, not complete cloud-owned game libraries. Some storefronts and custom install locations require manual shortcuts; the original game client may still launch and require its own sign-in. Orbit doesn't remap a game's input. Controller support information reflects the Steam catalog listing; a game edition may differ, and partial support can require a keyboard or mouse. Unknown/not listed is not a verdict that a controller cannot work.
 
-Game titles, Steam IDs and locally inferred title candidates (not complete file paths) are sent to Steam only for enabled cover/information lookups; these can be turned off separately in Settings. Covers and metadata cache locally. Settings and library are stored under `%LOCALAPPDATA%\OrbitGames\library.json`. Playtime and imported-media lists are saved separately in the same folder. Hardware and playtime remain local. The update checker sends no game or hardware data to GitHub.
+Game titles, Steam IDs and locally inferred title candidates (not complete file paths) are sent to Steam only for enabled cover/information lookups; these can be turned off separately in Settings. Covers and metadata cache locally. Anonymous public review-summary requests use the documented [Steamworks API](https://partner.steamgames.com/doc/webAPI/IUserReviewsService); only aggregate review totals are retained. The game update check reads local Steam manifests without contacting servers or changing games. The Update in Steam button hands off to the Steam client, where the user starts or resumes the transfer. Battery values are driver estimates through the [SDL3 power API](https://wiki.libsdl.org/SDL3/SDL_GetGamepadPowerInfo), not an absolute measurement. Settings and library are stored under `%LOCALAPPDATA%\OrbitGames\library.json`. Playtime and imported-media lists are saved separately in the same folder. Hardware and playtime remain local. The update checker sends no game or hardware data to GitHub.
 
 Save your work before using the power controls. Shutdown and hibernation require confirmation; Orbit does not force apps to close.
 
 ## Feedback and bug reports
 
-This is **public release v1.1 (application build 4.3)**. The Windows x64 binary was cross-compiled; the actual interface was tested in Chromium with a simulated native bridge. Real Windows WebView2, controller hardware, game launching, capture discovery, clipboard behavior, update download, playtime tracking and power transitions still need on-device verification.
+This is **public release v1.2 (application build 4.7)**. The Windows x64 binary was cross-compiled; the actual interface was tested in Chromium with a simulated native bridge. Real Windows WebView2, controller hardware (including battery reporting and switching multiple physical controllers), game launching, capture discovery, clipboard behavior, update download, playtime tracking and power transitions still need on-device verification. Local Steam update status is read-only, with unknown states retained instead of claiming unsupported stores are current.
 
 Please [open an issue](../../issues/new) if something doesn't work. Include Windows version, Orbit version, controller model and connection type, storefront, steps to reproduce, and any error/screenshot. Please remove private paths and account information from reports.
 
@@ -86,4 +96,4 @@ Thank you for supporting the project! Contributions are completely optional and 
 
 ## Source and notices
 
-The Windows package includes the source and build instructions. A separate [source archive](Orbit_4.3_Source.zip) is provided for inspection/building. Third-party notices and licenses are included; no separate project-wide open-source license is declared. Orbit is not affiliated with or endorsed by Valve, Sony, Microsoft, or other storefronts.
+The Windows package includes the source and build instructions, official SDL3 3.4.22 redistribution license, and third-party notices. A separate [source archive](Orbit_4.7_Source.zip) is provided for inspection/building. Third-party notices and licenses are included; no separate project-wide open-source license is declared. Orbit is not affiliated with or endorsed by Valve, Sony, Microsoft, or other storefronts.
